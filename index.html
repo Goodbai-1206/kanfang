@@ -4,248 +4,349 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f6f5f1">
-<title>看房记录 · 徐家汇 / 漕宝路</title>
+<meta name="theme-color" content="#f2f4f8">
+<title>看房记录</title>
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--sub:#6b7280;--line:#e6e4dd;--acc:#0f766e;--acc2:#e6f2f0;--warn:#b45309;--bad:#b91c1c;--star:#d97706}
-@media(prefers-color-scheme:dark){:root{--bg:#15171a;--card:#1e2125;--ink:#e8e9eb;--sub:#9aa1ab;--line:#2c3036;--acc:#2dd4bf;--acc2:#143532;--warn:#fbbf24;--bad:#f87171;--star:#fbbf24}}
+/* 布局：浅灰底上的白色圆角卡片；蓝色是"我"，珊瑚色是"同住人"；状态用独立的语义色 */
+:root{
+  --bg:#f2f4f8;--card:#ffffff;--ink:#141824;--sub:#737b8c;--line:#e7eaf0;--soft:#f5f7fb;
+  --me:#2b63f6;--me-soft:#e8efff;--ta:#f2603d;--ta-soft:#ffece6;
+  --ok:#12996b;--ok-soft:#e2f6ee;--warn:#b7791f;--warn-soft:#fdf1d8;--bad:#d1435b;--bad-soft:#fde8ec;
+  --shadow:0 1px 2px rgba(20,24,36,.04),0 6px 18px rgba(20,24,36,.06);
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",sans-serif;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0f1218;--card:#1a1e27;--ink:#eef0f5;--sub:#939bad;--line:#2a2f3b;--soft:#222733;
+  --me:#6e97ff;--me-soft:#1d2a4d;--ta:#ff8a6b;--ta-soft:#472318;
+  --ok:#3fcf9a;--ok-soft:#123a2c;--warn:#f0b64a;--warn-soft:#3f3013;--bad:#ff7088;--bad-soft:#47202a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);color-scheme:dark}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif}
-body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 8px;border-bottom:1px solid var(--line)}
-h1{font-size:17px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}
-h1 small{font-weight:400;color:var(--sub);font-size:12px}
-.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}
-.seg::-webkit-scrollbar{display:none}
-.seg button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:14px;min-height:34px}
-.seg .lab{flex:none;align-self:center;font-size:12px;color:var(--sub);margin:0 0 0 4px}.seg .lab:first-child{margin-left:0}
-.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-@media(prefers-color-scheme:dark){.seg button.on{color:#06201d}}
-main{padding:10px 12px}
-.xq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
-.xqh{padding:12px 12px 10px}
-.xqh h2{margin:0;font-size:16px;display:flex;justify-content:space-between;gap:8px}
-.xqh h2 span{font-weight:400;color:var(--sub);font-size:12px;white-space:nowrap}
-.meta{color:var(--sub);font-size:12.5px;margin-top:3px}
-.commute{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.commute div{background:var(--bg);border-radius:8px;padding:6px 8px;font-size:12px;color:var(--sub)}
-.commute b{display:block;color:var(--ink);font-size:14px}
-.links{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
-a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:13.5px;text-decoration:none;font-family:inherit}
-a.btn.pri,button.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-@media(prefers-color-scheme:dark){a.btn.pri,button.btn.pri{color:#06201d}}
-.item{border-top:1px solid var(--line)}
-.row{display:flex;align-items:center;gap:10px;padding:11px 12px;min-height:58px}
-.row .main{flex:1;min-width:0}
-.row .t{font-weight:600;font-size:15px}
-.row .s{color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.price{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.price small{display:block;font-weight:400;color:var(--sub);font-size:11.5px}
-.badge{display:inline-block;font-size:11px;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px;font-weight:500}
-.b-want{background:var(--acc2);color:var(--acc)}
-.b-seen{background:#fef3c7;color:#92400e}
-.b-drop{background:#fee2e2;color:#991b1b}
-.b-top{background:var(--acc);color:#fff}
-.item.drop .row{opacity:.5}
-.panel{padding:2px 12px 14px;display:none}
-.item.open .panel{display:block}
-.item.open .row{background:var(--bg)}
-.grp{margin-top:12px}
-.grp>label{display:block;font-size:12.5px;color:var(--sub);margin-bottom:6px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font)}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px 8px}
+.top h1{margin:0;font-size:22px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;justify-content:space-between}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--sub);background:var(--card);border-radius:999px;padding:5px 10px;box-shadow:var(--shadow)}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--sub)}
+.sync.on i{background:var(--ok)}.sync.err i{background:var(--bad)}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px 2px;margin:0 -16px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;border:0;background:var(--card);border-radius:999px;padding:7px 14px;font-size:13.5px;min-height:34px;box-shadow:var(--shadow);color:var(--ink)}
+.filters button.on{background:var(--ink);color:var(--bg);font-weight:600}
+.filters .gap{flex:none;width:1px;background:var(--line);margin:6px 2px}
+main{padding:6px 16px 0;display:flex;flex-direction:column;gap:12px}
+.xq{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.xq h2{margin:0;font-size:18px;font-weight:800;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.xq h2 em{font-style:normal;font-size:12px;font-weight:500;color:var(--sub)}
+.xq .meta{font-size:12.5px;color:var(--sub);margin-top:2px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tile{background:var(--soft);border-radius:12px;padding:9px 11px}
+.tile small{display:block;font-size:11.5px;color:var(--sub)}
+.tile b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.tile b span{font-size:12px;font-weight:500;color:var(--sub);margin-left:3px}
+.tile u{display:block;text-decoration:none;font-size:11.5px;color:var(--sub)}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.btn.pri{background:var(--me);color:#fff}
+.btn.ghost{background:var(--me-soft);color:var(--me)}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn.block{width:100%;min-height:46px}
+@media(prefers-color-scheme:dark){.btn.pri{color:#0b1020}}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;border:0;text-align:left;width:100%}
+.card.drop{opacity:.55}
+.card .r1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card .ttl{font-size:16px;font-weight:700}
+.card .ttl small{display:block;font-size:12.5px;font-weight:400;color:var(--sub);margin-top:1px}
+.card .price{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.card .price small{display:block;font-size:11px;font-weight:400;color:var(--sub)}
+.row2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11.5px;border-radius:7px;padding:2px 8px;background:var(--soft);color:var(--sub);font-weight:500}
+.tag.want{background:var(--me-soft);color:var(--me)}.tag.seen{background:var(--ok-soft);color:var(--ok)}.tag.drop{background:var(--bad-soft);color:var(--bad)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px 2px 3px;font-variant-numeric:tabular-nums}
+.pill i{font-style:normal;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;color:#fff}
+.pill.me{background:var(--me-soft);color:var(--me)}.pill.me i{background:var(--me)}
+.pill.ta{background:var(--ta-soft);color:var(--ta)}.pill.ta i{background:var(--ta)}
+.sec{font-size:13px;font-weight:700;color:var(--sub);padding:6px 4px 0}
+.empty{color:var(--sub);text-align:center;padding:48px 16px;background:var(--card);border-radius:18px;box-shadow:var(--shadow)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;background:var(--card);border-radius:20px;display:flex;box-shadow:0 8px 28px rgba(20,24,36,.16);padding:4px}
+nav button{flex:1;border:0;background:none;color:var(--sub);padding:7px 0 6px;font-size:11.5px;border-radius:16px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--me);background:var(--me-soft);font-weight:700}
+/* 详情面板 */
+.mask{position:fixed;inset:0;background:rgba(10,14,24,.45);z-index:20;display:none}
+.mask.show{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;top:44px;z-index:21;background:var(--bg);border-radius:22px 22px 0 0;display:none;flex-direction:column;overflow:hidden}
+.sheet.show{display:flex}
+.sh-head{padding:10px 16px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.sh-head .r1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sh-head h3{margin:0;font-size:18px;font-weight:800}
+.sh-head h3 small{display:block;font-size:12.5px;font-weight:400;color:var(--sub)}
+.x{border:0;background:var(--soft);width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1;color:var(--sub);flex:none}
+.sh-body{flex:1;overflow-y:auto;padding:12px 16px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
+.blk{background:var(--card);border-radius:16px;padding:14px 16px}
+.blk h4{margin:0 0 10px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.blk h4 span{font-size:12px;font-weight:500;color:var(--sub)}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--soft);padding:4px;border-radius:13px}
+.seg3 button{border:0;background:none;border-radius:10px;min-height:38px;font-size:14px;font-weight:600;color:var(--sub)}
+.seg3 button.on[data-v=want]{background:var(--me);color:#fff}
+.seg3 button.on[data-v=seen]{background:var(--ok);color:#fff}
+.seg3 button.on[data-v=drop]{background:var(--bad);color:#fff}
+.dim{padding:7px 0}
+.dim .lab{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}
+.dim .lab b{font-variant-numeric:tabular-nums;color:var(--me)}
+.dim .lab b.ta{color:var(--ta);margin-left:8px}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.bar button{border:0;height:30px;border-radius:8px;background:var(--soft);font-size:12px;color:var(--sub);font-weight:600}
+.bar button.on{background:var(--me);color:#fff}
+.tabar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:4px}
+.tabar i{height:5px;border-radius:3px;background:var(--soft)}
+.tabar i.on{background:var(--ta)}
+.total{display:flex;gap:8px;margin-top:10px}
+.total div{flex:1;border-radius:12px;padding:8px 12px;background:var(--me-soft);color:var(--me)}
+.total div.ta{background:var(--ta-soft);color:var(--ta)}
+.total div.avg{background:var(--soft);color:var(--ink)}
+.total small{display:block;font-size:11.5px;opacity:.85}
+.total b{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 11px;font-size:13.5px;min-height:36px;font-family:inherit}
-.chips button.on{background:var(--acc2);border-color:var(--acc);color:var(--acc);font-weight:600}
-.chips.st button.on[data-v=drop]{background:#fee2e2;border-color:var(--bad);color:var(--bad)}
-.score{display:flex;align-items:center;justify-content:space-between;padding:5px 0}
-.score span{font-size:14px}
-.stars{display:flex}
-.stars button{border:0;background:none;font-size:27px;line-height:1;padding:3px 4px;color:var(--line);font-family:inherit}
-.stars button.on{color:var(--star)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-input[type=text],input[type=number],textarea,select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:9px 10px;font:inherit;font-size:16px}
-textarea{min-height:84px;resize:vertical}
-.fld span{display:block;font-size:12px;color:var(--sub);margin-bottom:3px}
-.total{margin-top:12px;display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:10px;padding:9px 12px}
-.total b{font-size:20px;color:var(--acc);font-variant-numeric:tabular-nums}
-.empty{color:var(--sub);text-align:center;padding:40px 10px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:0;background:none;color:var(--sub);padding:9px 0 8px;font-size:12px;font-family:inherit;min-height:54px}
-nav button i{display:block;font-style:normal;font-size:19px;line-height:1.2}
-nav button.on{color:var(--acc);font-weight:600}
-.rank{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px;display:flex;gap:11px;align-items:center}
-.rank .no{width:28px;height:28px;border-radius:50%;background:var(--acc2);color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
-.rank .sc{font-size:20px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 12px;margin-bottom:12px}
-.box h3{margin:0 0 6px;font-size:15px}
-.box p{margin:4px 0;color:var(--sub);font-size:13px}
-.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#111;color:#fff;padding:8px 16px;border-radius:999px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
-.toast.show{opacity:.92}
-ul.tips{margin:6px 0 0;padding-left:18px;color:var(--sub);font-size:13px}
+.chips button{border:0;background:var(--soft);border-radius:10px;padding:7px 12px;font-size:13.5px;min-height:36px;color:var(--ink);position:relative}
+.chips button.on{background:var(--me);color:#fff;font-weight:600}
+.chips button.tahas::after{content:"";position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:var(--ta);border:2px solid var(--card)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld span{font-size:12px;color:var(--sub)}
+input[type=text],input[type=number],textarea,select{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:11px;padding:10px 11px;font-size:16px;outline:0}
+input:focus,textarea:focus,select:focus{border-color:var(--me)}
+textarea{min-height:88px;resize:vertical}
+.tanote{background:var(--ta-soft);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.tanote b{color:var(--ta);font-size:12.5px;display:block;margin-bottom:2px}
+.rk{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;border:0;width:100%;text-align:left}
+.rk .no{width:30px;height:30px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.rk:nth-child(1) .no{background:var(--warn-soft);color:var(--warn)}
+.rk .mid{flex:1;min-width:0}
+.rk .mid b{display:block;font-size:15px}
+.rk .mid small{display:block;color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .sc{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.box{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.box h3{margin:0 0 6px;font-size:16px;font-weight:800}
+.box p{margin:4px 0;color:var(--sub);font-size:13.5px}
+.who{display:flex;align-items:center;gap:12px}
+.ava{width:44px;height:44px;border-radius:50%;background:var(--me);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.ava.ta{background:var(--ta)}
+ul.tips{margin:6px 0 0;padding-left:18px;color:var(--sub);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;white-space:nowrap}
+.toast.show{opacity:.95}
+.hello{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;align-items:center;justify-content:center;padding:24px}
+.hello.show{display:flex}
+.hello .box{width:100%;max-width:360px}
+.hello h2{margin:0 0 4px;font-size:22px;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1><span id="ttl">看房清单</span><small id="stat"></small></h1>
-  <div id="filters"></div>
-</header>
+<div class="top">
+  <h1><span id="ttl">看房清单</span><span class="sync" id="sync"><i></i><span>未开启同步</span></span></h1>
+  <div class="filters" id="filters"></div>
+</div>
 <main id="app"></main>
 <nav>
-  <button data-tab="list"><i>⌂</i>房源</button>
-  <button data-tab="rank"><i>★</i>排名</button>
-  <button data-tab="add"><i>＋</i>添加</button>
-  <button data-tab="more"><i>⋯</i>记录</button>
+  <button data-tab="list"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>房源</button>
+  <button data-tab="rank"><svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V4"/><path d="M19 20v-6"/></svg>排名</button>
+  <button data-tab="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>添加</button>
+  <button data-tab="me"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3 19c.6-3 3-4.6 6-4.6s5.400 1.600 6 4.600"/><circle cx="17" cy="8" r="2.4"/><path d="M17.500 13.500c2 .3 3.300 1.600 3.700 3.700"/></svg>我们</button>
 </nav>
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet"></div>
+<div class="hello" id="hello"></div>
 <div class="toast" id="toast"></div>
 <script>
 const LISTINGS = [{"id": "SH2235382393504530432", "xq": "乐山四五村", "area": 48, "orient": "南", "hx": "2室0厅1卫", "floor": "高楼层 7层", "tags": "官方核验 自营 近地铁 精装 押一付一 随时看房 首次出租", "brand": "贝壳优选", "price": 5000}, {"id": "SH2235352880288628736", "xq": "乐山四五村", "area": 48, "orient": "南", "hx": "2室1厅1卫", "floor": "中楼层 7层", "tags": "官方核验 近地铁 精装", "brand": "链家", "price": 5900}, {"id": "SH1954187334412926976", "xq": "乐山四五村", "area": 43, "orient": "南", "hx": "2室1厅1卫", "floor": "高楼层 6层", "tags": "自营 近地铁 精装 押一付一 随时看房", "brand": "贝壳优选", "price": 5400}, {"id": "SH2220330145804189696", "xq": "乐山四五村", "area": 48, "orient": "南", "hx": "2室1厅1卫", "floor": "高楼层 7层", "tags": "公寓 拎包入住 近地铁 精装 押一付一 随时看房", "brand": "自如 今天维护", "price": 5860}, {"id": "SH1962526390175662080", "xq": "乐山四五村", "area": 48, "orient": "南", "hx": "2室1厅1卫", "floor": "中楼层 7层", "tags": "自营 近地铁 押一付一 随时看房", "brand": "贝壳优选", "price": 5250}, {"id": "SH1960400487505199104", "xq": "乐山四五村", "area": 34, "orient": "南", "hx": "1室1厅1卫", "floor": "低楼层 7层", "tags": "公寓 拎包入住 近地铁 精装 押一付一", "brand": "自如 今天维护", "price": 5760}, {"id": "SH2237926815198871552", "xq": "乐山四五村", "area": 16, "orient": "北", "hx": "1室0厅1卫", "floor": "低楼层 6层", "tags": "官方核验 近地铁 精装 随时看房", "brand": "链家 4天前维护", "price": 3100}, {"id": "SH2188912516946460672", "xq": "乐山四五村", "area": 48, "orient": "南北", "hx": "2室0厅1卫", "floor": "高楼层 7层", "tags": "官方核验 近地铁", "brand": "链家", "price": 4800}, {"id": "SH2202080251226357760", "xq": "乐山四五村", "area": 36, "orient": "南", "hx": "1室1厅1卫", "floor": "中楼层 7层", "tags": "官方核验 近地铁 精装 随时看房", "brand": "链家 3天前维护", "price": 4800}, {"id": "SH2233556915370065920", "xq": "乐山四五村", "area": 16, "orient": "北", "hx": "1室0厅1卫", "floor": "中楼层 6层", "tags": "官方核验 近地铁 精装", "brand": "链家 5天前维护", "price": 3500}, {"id": "SH2204952531342196736", "xq": "乐山四五村", "area": 31, "orient": "南", "hx": "1室1厅1卫", "floor": "低楼层 6层", "tags": "官方核验 近地铁 精装 随时看房", "brand": "链家", "price": 4800}, {"id": "SH1924842113409744896", "xq": "乐山六七村", "area": 38, "orient": "南", "hx": "1室1厅1卫", "floor": "中楼层 7层", "tags": "自营 新上 近地铁 精装 押一付一 随时看房", "brand": "贝壳优选 4天前维护", "price": 5040}, {"id": "SH2228895744360710144", "xq": "乐山六七村", "area": 38, "orient": "南", "hx": "1室1厅1卫", "floor": "低楼层 7层", "tags": "官方核验 近地铁 精装", "brand": "链家 4天前维护", "price": 4900}, {"id": "SH2094808981062025216", "xq": "乐山六七村", "area": 34, "orient": "南", "hx": "1室1厅1卫", "floor": "低楼层 7层", "tags": "自营 近地铁 精装 押一付一 随时看房", "brand": "贝壳优选", "price": 4700}, {"id": "SH1936728717841661952", "xq": "乐山六七村", "area": 38, "orient": "南", "hx": "1室1厅1卫", "floor": "高楼层 7层", "tags": "公寓 拎包入住 近地铁 精装 押一付一", "brand": "自如 今天维护", "price": 5330}, {"id": "SH2238275290507771904", "xq": "乐山六七村", "area": 34, "orient": "南", "hx": "1室1厅1卫", "floor": "中楼层 7层", "tags": "官方核验 近地铁", "brand": "链家", "price": 5000}, {"id": "SH2183877035468783616", "xq": "乐山六七村", "area": 34, "orient": "南", "hx": "1室1厅1卫", "floor": "高楼层 7层", "tags": "官方核验 近地铁 随时看房", "brand": "链家", "price": 5000}, {"id": "SH2241492581684871168", "xq": "乐山六七村", "area": 38, "orient": "南", "hx": "1室1厅1卫", "floor": "高楼层 7层", "tags": "官方核验 新上 近地铁 精装", "brand": "链家 1天前维护", "price": 5000}, {"id": "SH1805982475374034944", "xq": "乐山六七村", "area": 38, "orient": "南", "hx": "1室1厅1卫", "floor": "高楼层 7层", "tags": "公寓 拎包入住 近地铁 精装 押一付一 随时看房", "brand": "自如 今天维护", "price": 5430}, {"id": "SH2240030029750730752", "xq": "乐山六七村", "area": 34, "orient": "南", "hx": "1室0厅1卫", "floor": "中楼层 7层", "tags": "官方核验 新上 近地铁", "brand": "链家 2天前维护", "price": 5500}, {"id": "SH2162364335505014784", "xq": "乐山六七村", "area": 34, "orient": "南", "hx": "1室1厅1卫", "floor": "高楼层 7层", "tags": "官方核验 近地铁 精装", "brand": "链家 2天前维护", "price": 4300}, {"id": "SH2205583764774453248", "xq": "乐山六七村", "area": 34, "orient": "南", "hx": "1室1厅1卫", "floor": "中楼层 7层", "tags": "官方核验 近地铁 精装", "brand": "链家 3天前维护", "price": 4500}, {"id": "SH2236870041561726976", "xq": "乐山二村", "area": 48, "orient": "南", "hx": "2室1厅1卫", "floor": "高楼层 7层", "tags": "官方核验 近地铁 精装", "brand": "链家", "price": 5600}, {"id": "SH2199781551649062912", "xq": "乐山二村", "area": 48, "orient": "南北", "hx": "2室1厅1卫", "floor": "中楼层 7层", "tags": "官方核验 近地铁", "brand": "链家", "price": 6000}, {"id": "SH2225103493050400768", "xq": "乐山二村", "area": 48, "orient": "南", "hx": "2室1厅1卫", "floor": "高楼层 7层", "tags": "官方核验 近地铁 精装 随时看房", "brand": "链家", "price": 6200}, {"id": "SH1819275143042564096", "xq": "乐山二村", "area": 33, "orient": "东南", "hx": "1室1厅1卫", "floor": "高楼层 6层", "tags": "公寓 拎包入住 近地铁 精装 押一付一 随时看房", "brand": "自如 今天维护", "price": 4760}, {"id": "SH2240376155020460032", "xq": "乐山二村", "area": 48, "orient": "南", "hx": "2室1厅1卫", "floor": "中楼层 7层", "tags": "官方核验 新上 近地铁 精装", "brand": "链家 4天前维护", "price": 6000}, {"id": "SH2236362937679740928", "xq": "乐山二村", "area": 48, "orient": "南北", "hx": "2室0厅1卫", "floor": "高楼层 7层", "tags": "官方核验 近地铁", "brand": "链家", "price": 5200}, {"id": "SH2241839146987421696", "xq": "乐山二村", "area": 47, "orient": "南", "hx": "2室1厅1卫", "floor": "高楼层 7层", "tags": "官方核验 新上 近地铁", "brand": "链家 今天维护", "price": 6000}, {"id": "SH2177400411051261952", "xq": "乐山二村", "area": 48, "orient": "南", "hx": "2室1厅1卫", "floor": "中楼层 7层", "tags": "官方核验 新上 近地铁", "brand": "链家 今天维护", "price": 6600}, {"id": "SH2240071954943967232", "xq": "天平小区", "area": 50, "orient": "西南", "hx": "2室0厅1卫", "floor": "高楼层 18层", "tags": "官方核验 新上 近地铁 精装", "brand": "链家 5天前维护", "price": 6300}, {"id": "SH2224491529639034880", "xq": "天平小区", "area": 37, "orient": "南", "hx": "1室1厅1卫", "floor": "低楼层 7层", "tags": "官方核验 近地铁 精装", "brand": "链家", "price": 6300}, {"id": "SH2240089906560892928", "xq": "天平小区", "area": 48, "orient": "西西北", "hx": "1室1厅1卫", "floor": "低楼层 18层", "tags": "官方核验 新上 近地铁", "brand": "链家 3天前维护", "price": 5500}, {"id": "SH2236082923780440064", "xq": "天平小区", "area": 50, "orient": "南", "hx": "2室0厅1卫", "floor": "高楼层 18层", "tags": "官方核验 近地铁 精装", "brand": "链家", "price": 6500}, {"id": "SH2182868146468159488", "xq": "天平小区", "area": 50, "orient": "西南", "hx": "2室0厅1卫", "floor": "低楼层 18层", "tags": "官方核验 近地铁 随时看房", "brand": "链家 3天前维护", "price": 6300}, {"id": "SH2102022455798267904", "xq": "凯歌公寓", "area": 48, "orient": "南", "hx": "1室0厅1卫", "floor": "低楼层 25层", "tags": "自营 近地铁 精装 押一付一 随时看房", "brand": "贝壳优选", "price": 5320}, {"id": "SH2238970801334255616", "xq": "凯歌公寓", "area": 48, "orient": "南", "hx": "1室1厅1卫", "floor": "低楼层 25层", "tags": "官方核验 近地铁 精装", "brand": "链家 今天维护", "price": 6500}, {"id": "SH2117642090174218240", "xq": "凯歌公寓", "area": 42, "orient": "南", "hx": "1室1厅1卫", "floor": "高楼层 25层", "tags": "自营 近地铁 精装 押一付一 随时看房", "brand": "贝壳优选", "price": 6300}, {"id": "SH2220072361799974912", "xq": "凯歌公寓", "area": 42, "orient": "东南", "hx": "1室1厅1卫", "floor": "低楼层 25层", "tags": "官方核验 近地铁 精装 随时看房", "brand": "链家 今天维护", "price": 5950}, {"id": "SH2147505340508274688", "xq": "凯歌公寓", "area": 42, "orient": "东北", "hx": "1室1厅1卫", "floor": "低楼层 25层", "tags": "公寓 拎包入住 近地铁 精装 押一付一 随时看房", "brand": "自如 今天维护", "price": 5660}, {"id": "SH2201570937227182080", "xq": "凯歌公寓", "area": 42, "orient": "东", "hx": "1室1厅1卫", "floor": "中楼层 25层", "tags": "官方核验 近地铁 精装 随时看房", "brand": "链家 今天维护", "price": 6200}, {"id": "SH1976884685980041216", "xq": "田林十二村", "area": 34, "orient": "南", "hx": "1室0厅1卫", "floor": "中楼层 6层", "tags": "自营 近地铁 押一付一 随时看房", "brand": "贝壳优选", "price": 3800}, {"id": "SH2225465786233782272", "xq": "田林十二村", "area": 48, "orient": "南", "hx": "2室1厅1卫", "floor": "中楼层 6层", "tags": "官方核验 近地铁 精装", "brand": "链家 1天前维护", "price": 6500}, {"id": "SH2189602654735302656", "xq": "田林十二村", "area": 49, "orient": "南", "hx": "2室1厅1卫", "floor": "低楼层 6层", "tags": "自营 近地铁 精装 押一付一 随时看房", "brand": "贝壳优选", "price": 5200}, {"id": "SH2228092135356235776", "xq": "田林十二村", "area": 50, "orient": "南", "hx": "2室0厅1卫", "floor": "高楼层 6层", "tags": "官方核验 自营 近地铁 押一付一 随时看房 首次出租", "brand": "贝壳优选", "price": 4800}, {"id": "SH2162536808116649984", "xq": "田林十二村", "area": 30, "orient": "南", "hx": "1室1厅1卫", "floor": "低楼层 6层", "tags": "自营 近地铁 精装 押一付一 随时看房", "brand": "贝壳优选", "price": 4515}, {"id": "SH2240829716569260032", "xq": "田林十二村", "area": 34, "orient": "南", "hx": "1室1厅1卫", "floor": "高楼层 6层", "tags": "官方核验 新上 近地铁 精装 随时看房", "brand": "链家 今天维护", "price": 4700}, {"id": "SH1913462297796280320", "xq": "田林十二村", "area": 51, "orient": "东东南南", "hx": "2室1厅1卫", "floor": "低楼层 6层", "tags": "自营 月租 近地铁 精装 押一付一 随时看房", "brand": "贝壳优选", "price": 5700}, {"id": "SH1887018031758966784", "xq": "田林十二村", "area": 35, "orient": "南", "hx": "1室1厅1卫", "floor": "中楼层 6层", "tags": "公寓 拎包入住 近地铁 精装 押一付一", "brand": "自如 今天维护", "price": 4860}, {"id": "SH2232827656192131072", "xq": "田林十二村", "area": 35, "orient": "南", "hx": "1室0厅1卫", "floor": "高楼层 6层", "tags": "官方核验 近地铁 精装 随时看房", "brand": "链家 今天维护", "price": 4550}, {"id": "SH2237847464533032960", "xq": "田林十二村", "area": 49, "orient": "南", "hx": "2室1厅1卫", "floor": "高楼层 6层", "tags": "公寓 拎包入住 近地铁 精装 押一付一 随时看房", "brand": "自如 今天维护", "price": 6989}, {"id": "SH2233530309297569792", "xq": "田林十二村", "area": 52, "orient": "南", "hx": "2室1厅1卫", "floor": "中楼层 6层", "tags": "官方核验 新上 近地铁", "brand": "链家 2天前维护", "price": 5300}, {"id": "SH1848953320442429440", "xq": "田林十二村", "area": 50, "orient": "南", "hx": "2室1厅1卫", "floor": "低楼层 6层", "tags": "公寓 拎包入住 近地铁 精装 押一付一 随时看房", "brand": "自如 今天维护", "price": 6290}, {"id": "SH2195403526480330752", "xq": "田林十二村", "area": 51, "orient": "南北", "hx": "2室1厅1卫", "floor": "高楼层 6层", "tags": "官方核验 近地铁 精装 随时看房", "brand": "链家 今天维护", "price": 6300}, {"id": "SH2201739600244768768", "xq": "田林十二村", "area": 50, "orient": "南", "hx": "2室1厅1卫", "floor": "中楼层 6层", "tags": "公寓 拎包入住 近地铁 精装 押一付一 随时看房", "brand": "自如 今天维护", "price": 5890}, {"id": "SH2230690940069085184", "xq": "田林十二村", "area": 34, "orient": "南", "hx": "1室0厅1卫", "floor": "高楼层 6层", "tags": "官方核验 近地铁", "brand": "链家 今天维护", "price": 4500}, {"id": "SH2239309643652268032", "xq": "田林十二村", "area": 49, "orient": "南", "hx": "2室1厅1卫", "floor": "高楼层 6层", "tags": "官方核验 近地铁", "brand": "链家 今天维护", "price": 4800}, {"id": "SH1807028000697352192", "xq": "田林十二村", "area": 48, "orient": "南", "hx": "2室1厅1卫", "floor": "中楼层 6层", "tags": "公寓 拎包入住 近地铁 精装 押一付一 随时看房", "brand": "自如 今天维护", "price": 5930}, {"id": "SH2240066838144745472", "xq": "田林十二村", "area": 51, "orient": "南北", "hx": "2室1厅1卫", "floor": "高楼层 6层", "tags": "官方核验 新上 近地铁", "brand": "链家 2天前维护", "price": 5500}, {"id": "SH2220477469629087744", "xq": "田林十二村", "area": 49, "orient": "南", "hx": "2室1厅1卫", "floor": "中楼层 6层", "tags": "官方核验 近地铁", "brand": "链家 2天前维护", "price": 5500}, {"id": "SH2153172955578761216", "xq": "田林十二村", "area": 32, "orient": "南", "hx": "1室1厅1卫", "floor": "低楼层 6层", "tags": "公寓 拎包入住 近地铁 精装 押一付一 随时看房", "brand": "自如 今天维护", "price": 5030}, {"id": "SH1804910509548371968", "xq": "田林十二村", "area": 51, "orient": "南", "hx": "2室1厅1卫", "floor": "高楼层 6层", "tags": "公寓 拎包入住 近地铁 精装 押一付一", "brand": "自如 今天维护", "price": 6290}, {"id": "SH1792386122840539136", "xq": "田林十二村", "area": 49, "orient": "南", "hx": "2室1厅1卫", "floor": "低楼层 6层", "tags": "公寓 月租 拎包入住 近地铁 精装 押一付一 随时看房", "brand": "自如 今天维护", "price": 5890}, {"id": "SH1823661593477513216", "xq": "漕泾一村", "area": 36, "orient": "南", "hx": "1室1厅1卫", "floor": "高楼层 6层", "tags": "自营 近地铁 押一付一 随时看房", "brand": "贝壳优选", "price": 4200}, {"id": "SH2224556513068843008", "xq": "漕泾一村", "area": 38, "orient": "南", "hx": "1室1厅1卫", "floor": "高楼层 6层", "tags": "官方核验 近地铁 随时看房", "brand": "链家 2天前维护", "price": 4100}, {"id": "SH2238230783691063296", "xq": "漕泾一村", "area": 65, "orient": "东", "hx": "2室1厅1卫", "floor": "低楼层 6层", "tags": "官方核验 自营 近地铁 精装 押一付一 随时看房 首次出租", "brand": "贝壳优选 2天前维护", "price": 5800}, {"id": "SH2225835689952411648", "xq": "漕泾一村", "area": 38, "orient": "南", "hx": "1室1厅1卫", "floor": "低楼层 6层", "tags": "官方核验 近地铁 精装 随时看房", "brand": "链家 1天前维护", "price": 4900}, {"id": "SH1785356975626780672", "xq": "漕泾一村", "area": 34, "orient": "南", "hx": "1室1厅1卫", "floor": "高楼层 6层", "tags": "公寓 拎包入住 近地铁 精装 押一付一 随时看房", "brand": "自如 今天维护", "price": 4660}, {"id": "SH2072945694750015488", "xq": "漕泾一村", "area": 38, "orient": "南北", "hx": "1室1厅1卫", "floor": "低楼层 6层", "tags": "官方核验 近地铁 精装", "brand": "链家", "price": 5000}, {"id": "SH2205976307706101760", "xq": "漕泾一村", "area": 59, "orient": "东", "hx": "2室1厅1卫", "floor": "高楼层 6层", "tags": "官方核验 近地铁 随时看房", "brand": "链家", "price": 5600}, {"id": "SH2238219487818022912", "xq": "漕泾一村", "area": 61, "orient": "南", "hx": "2室1厅1卫", "floor": "中楼层 6层", "tags": "官方核验 近地铁 精装", "brand": "链家 3天前维护", "price": 5600}, {"id": "SH2233182375091634176", "xq": "漕泾一村", "area": 35, "orient": "南", "hx": "1室1厅1卫", "floor": "高楼层 6层", "tags": "公寓 拎包入住 近地铁 精装 押一付一 随时看房", "brand": "自如 今天维护", "price": 5230}, {"id": "SH1804176093402365952", "xq": "漕泾一村", "area": 40, "orient": "南", "hx": "1室1厅1卫", "floor": "中楼层 6层", "tags": "公寓 拎包入住 近地铁 精装 押一付一", "brand": "自如 今天维护", "price": 4860}, {"id": "SH2233586026373185536", "xq": "康健路77弄", "area": 39, "orient": "南", "hx": "1室1厅1卫", "floor": "低楼层 6层", "tags": "官方核验 近地铁 精装 随时看房", "brand": "链家 3天前维护", "price": 5500}, {"id": "SH2213511984995893248", "xq": "康健路77弄", "area": 38, "orient": "南", "hx": "1室1厅1卫", "floor": "高楼层 6层", "tags": "官方核验 近地铁 精装", "brand": "链家 2天前维护", "price": 5300}, {"id": "SH2238505015687774208", "xq": "康健路77弄", "area": 43, "orient": "南", "hx": "2室1厅1卫", "floor": "中楼层 6层", "tags": "官方核验 近地铁 精装", "brand": "链家 1天前维护", "price": 4800}];
 const XQ = {"乐山四五村": {"zone": "徐家汇", "year": "1989-1990", "st": "距 1 号线徐家汇站约 459 米", "dx": [74, 53], "ll": [45, 25]}, "乐山六七村": {"zone": "徐家汇", "year": "1988-1989", "st": "距 1 号线徐家汇站约 661 米", "dx": [76, 53], "ll": [47, 25]}, "乐山二村": {"zone": "徐家汇", "year": "1980-1989", "st": "距 1 号线徐家汇站约 624 米", "dx": [77, 53], "ll": [48, 25]}, "天平小区": {"zone": "徐家汇", "year": "1982-1996", "st": "距 1 号线徐家汇站约 526 米", "dx": [71, 52], "ll": [41, 25]}, "凯歌公寓": {"zone": "徐家汇", "year": "1992", "st": "距 1 号线徐家汇站约 713 米", "note": "通勤没单独测，可参考乐山二村"}, "田林十二村": {"zone": "漕宝路", "year": "1980-1996", "st": "距漕宝路站约 827 米，离 12 号线桂林公园站更近", "dx": [80, 58], "ll": [50, 20]}, "漕泾一村": {"zone": "漕宝路", "year": "1980-1988", "st": "距 1 号线漕宝路站约 950 米", "dx": [78, 57], "ll": [49, 20]}, "康健路77弄": {"zone": "漕宝路", "year": "1957-1984", "st": "距 1 号线漕宝路站约 758 米", "dx": [75, 56], "ll": [46, 20]}};
 const DATA_DATE = "2026 年 12 月 10 日";
-const DIMS = [["light","采光通风"],["quiet","安静程度"],["cond","屋内状况（装修家具家电）"],["kb","厨房卫生间"],["bldg","楼道与小区环境"],["life","周边生活（吃饭买菜）"],["gut","整体眼缘"]];
+const DIMS = [["light","采光通风"],["quiet","安静程度"],["cond","屋内状况"],["kb","厨房卫生间"],["bldg","楼道与小区"],["life","周边生活"],["gut","整体眼缘"]];
 const FACTS = ["有电梯","燃气热水","能做饭","洗衣机","冰箱","空调够用","有阳台","独卫干净","无霉味","隔音还行","能停电动车","能充电","押一付一","网络已通"];
-const KEY = "kanfang_v1";
-let S = {rec:{}, custom:[], ui:{tab:"list", zone:"全部", room:"全部", st:"全部", sort:"小区", open:null}};
-try{ const o = JSON.parse(localStorage.getItem(KEY)||"null"); if(o){ S.rec=o.rec||{}; S.custom=o.custom||[]; Object.assign(S.ui,o.ui||{}); S.ui.open=null; } }catch(e){}
-let saveOK = true;
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); saveOK=true; }catch(e){ saveOK=false; toast("保存失败：浏览器不允许本地存储"); } }
-const $ = (s,el=document)=>el.querySelector(s);
-const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),1800); }
-function all(){ return LISTINGS.concat(S.custom); }
-function rec(id){ return S.rec[id] || (S.rec[id]={st:"",sc:{},facts:[],note:""}); }
-function peek(id){ return S.rec[id] || {st:"",sc:{},facts:[],note:""}; }
-function score(r){ const v=DIMS.map(d=>r.sc[d[0]]).filter(Boolean); return v.length? (v.reduce((a,b)=>a+b,0)/v.length*2) : null; }
-function rooms(l){ return (l.hx||"")[0]==="2" ? "两室" : (l.hx||"")[0]==="1" ? "一室" : "其他"; }
-function zoneOf(l){ return l.zone || (XQ[l.xq]||{}).zone || "其他"; }
-const beike = id => "https://m.ke.com/chuzu/sh/zufang/"+id+".html";
-const amap = name => "https://uri.amap.com/search?keyword="+encodeURIComponent(name)+"&city=310000&view=map&src=kanfang&callnative=1";
-const beikeXq = name => "https://m.ke.com/chuzu/sh/zufang/rs"+encodeURIComponent(name)+"/";
+const KEY = "kanfang_v2", STORE = "https://textdb.online/";
+const blank = () => ({name:"", rec:{}, custom:[], ts:0});
+let S = {me:"a", room:"", docs:{a:blank(), b:blank()}, ui:{tab:"list", zone:"全部", room:"全部", st:"全部", sort:"小区"}};
+try{ const o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o){ S.me=o.me||"a"; S.room=o.room||""; S.docs.a=Object.assign(blank(),o.docs&&o.docs.a); S.docs.b=Object.assign(blank(),o.docs&&o.docs.b); Object.assign(S.ui,o.ui||{}); }
+  else { const v1=JSON.parse(localStorage.getItem("kanfang_v1")||"null"); if(v1){ S.docs.a.rec=v1.rec||{}; S.docs.a.custom=v1.custom||[]; } } }catch(e){}
+let openId=null, syncState="off", pushT=null;
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const other=()=>S.me==="a"?"b":"a";
+const mine=()=>S.docs[S.me], theirs=()=>S.docs[other()];
+const initial=n=>(n||"?").trim().slice(0,1).toUpperCase()||"?";
+function persist(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ toast("保存失败：浏览器不允许本地存储"); } }
+function touch(){ mine().ts=Date.now(); persist(); schedulePush(); }
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),1900); }
+function all(){ const seen=new Set(), out=[]; LISTINGS.concat(S.docs.a.custom||[], S.docs.b.custom||[]).forEach(l=>{ if(!seen.has(l.id)){ seen.add(l.id); out.push(l); } }); return out; }
+const EMPTY={st:"",sc:{},facts:[],note:""};
+function rec(id){ const d=mine(); return d.rec[id]||(d.rec[id]={st:"",sc:{},facts:[],note:""}); }
+function peek(id,who){ const r=(S.docs[who||S.me].rec||{})[id]; return r?Object.assign({},EMPTY,r,{sc:r.sc||{},facts:r.facts||[]}):EMPTY; }
+function score(r){ const v=DIMS.map(d=>r.sc[d[0]]).filter(Boolean); return v.length?v.reduce((a,b)=>a+b,0)/v.length*2:null; }
+function both(id){ const a=score(peek(id)), b=score(peek(id,other())); const v=[a,b].filter(x=>x!=null); return {me:a, ta:b, avg:v.length?v.reduce((x,y)=>x+y,0)/v.length:null}; }
+const fx=n=>n==null?"":n.toFixed(1);
+function rooms(l){ const c=(l.hx||"")[0]; return c==="2"?"两室":c==="1"?"一室":"其他"; }
+function zoneOf(l){ return l.zone||(XQ[l.xq]||{}).zone||"其他"; }
+const beike=id=>"https://m.ke.com/chuzu/sh/zufang/"+id+".html";
+const beikeXq=n=>"https://m.ke.com/chuzu/sh/zufang/rs"+encodeURIComponent(n)+"/";
+const amap=n=>"https://uri.amap.com/search?keyword="+encodeURIComponent(n)+"&city=310000&view=map&src=kanfang&callnative=1";
+const now=()=>{ const d=new Date(); return (d.getMonth()+1)+"月"+d.getDate()+"日 "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
+const stName={want:"想看",seen:"已看",drop:"淘汰"};
 
-function badge(r){ const sc=score(r); let h="";
-  if(r.st==="want") h+='<span class="badge b-want">想看</span>';
-  if(r.st==="seen") h+='<span class="badge b-seen">已看</span>';
-  if(r.st==="drop") h+='<span class="badge b-drop">淘汰</span>';
-  if(sc!=null) h+='<span class="badge b-top">'+sc.toFixed(1)+'</span>';
-  return h; }
-
-function itemHTML(l){ const r=peek(l.id), open=S.ui.open===l.id;
-  const sub=[l.orient,l.floor,l.brand].filter(Boolean).join(" · ");
-  let h='<div class="item'+(open?" open":"")+(r.st==="drop"?" drop":"")+'" data-id="'+esc(l.id)+'">';
-  h+='<div class="row" data-act="toggle"><div class="main"><div class="t">'+esc(l.hx||"")+" "+esc(l.area)+'㎡'+badge(r)+'</div><div class="s">'+esc(sub)+'</div></div>';
-  h+='<div class="price">'+(r.deal?esc(r.deal):esc(l.price))+'<small>'+(r.deal?"谈后 / 挂"+esc(l.price):"元/月")+'</small></div></div>';
-  if(open) h+=panelHTML(l,r);
-  return h+'</div>'; }
-
-function panelHTML(l,r){ const sc=score(r);
-  let h='<div class="panel">';
-  if(l.tags) h+='<div class="meta">'+esc(l.tags)+'</div>';
-  h+='<div class="links">';
-  if(!l.custom) h+='<a class="btn pri" href="'+beike(l.id)+'" target="_blank" rel="noopener">贝壳看照片和详情</a>';
-  h+='<a class="btn" href="'+amap(l.xq)+'" target="_blank" rel="noopener">高德导航到小区</a>';
-  if(l.custom) h+='<button class="btn" data-act="delc" style="color:var(--bad)">删除这套</button>';
-  h+='</div>';
-  h+='<div class="grp"><label>状态</label><div class="chips st">'+[["want","想看"],["seen","已看"],["drop","淘汰"]].map(o=>'<button data-act="st" data-v="'+o[0]+'" class="'+(r.st===o[0]?"on":"")+'">'+o[1]+'</button>').join("")+'</div></div>';
-  h+='<div class="grp"><label>主观打分（点星，再点一次同一颗清零）</label>';
-  DIMS.forEach(d=>{ const v=r.sc[d[0]]||0; h+='<div class="score"><span>'+d[1]+'</span><div class="stars" data-dim="'+d[0]+'">'+[1,2,3,4,5].map(n=>'<button data-act="star" data-n="'+n+'" class="'+(n<=v?"on":"")+'">★</button>').join("")+'</div></div>'; });
-  h+='<div class="total"><span>综合分（满分 10）</span><b>'+(sc==null?"未打分":sc.toFixed(1))+'</b></div></div>';
-  h+='<div class="grp"><label>现场核实（有就点亮）</label><div class="chips">'+FACTS.map(f=>'<button data-act="fact" data-v="'+f+'" class="'+(r.facts.includes(f)?"on":"")+'">'+f+'</button>').join("")+'</div></div>';
-  h+='<div class="grp two"><div class="fld"><span>实际楼层 / 总层</span><input type="text" data-f="floor" placeholder="如 4/6" value="'+esc(r.floor||"")+'"></div><div class="fld"><span>谈下来的月租</span><input type="number" inputmode="numeric" data-f="deal" placeholder="'+esc(l.price)+'" value="'+esc(r.deal||"")+'"></div></div>';
-  h+='<div class="grp two"><div class="fld"><span>中介费 / 押付</span><input type="text" data-f="fee" placeholder="如 半月 押一付三" value="'+esc(r.fee||"")+'"></div><div class="fld"><span>最早入住</span><input type="text" data-f="movein" placeholder="如 1月5日" value="'+esc(r.movein||"")+'"></div></div>';
-  h+='<div class="grp"><label>备注（房东、缺点、要追问的事）</label><textarea data-f="note" placeholder="例如：朝北卧室偏暗；楼下是菜场早上吵；房东同意换床垫">'+esc(r.note||"")+'</textarea></div>';
-  if(r.at) h+='<div class="meta" style="margin-top:8px">看房时间：'+esc(r.at)+'</div>';
-  return h+'</div>'; }
-
-function filtersHTML(){ const u=S.ui; const seg=(k,opts)=>'<div class="seg">'+opts.map(o=>'<button data-fk="'+k+'" data-v="'+o+'" class="'+(u[k]===o?"on":"")+'">'+o+'</button>').join("")+'</div>';
-  const grp=(k,opts,lab)=>'<span class="lab">'+lab+'</span>'+opts.map(o=>'<button data-fk="'+k+'" data-v="'+o+'" class="'+(u[k]===o?"on":"")+'">'+o+'</button>').join("");
-  return '<div class="seg">'+grp("zone",["全部","徐家汇","漕宝路"],"片区")+grp("room",["全部","一室","两室"],"户型")+'</div><div class="seg">'+grp("st",["全部","想看","已看","未处理","不含淘汰"],"状态")+grp("sort",["小区","价格低→高","评分高→低"],"排序")+'</div>'; }
-
-function visible(){ const u=S.ui; const stMap={"想看":"want","已看":"seen"};
-  return all().filter(l=>{ const r=peek(l.id);
-    if(u.zone!=="全部" && zoneOf(l)!==u.zone) return false;
-    if(u.room!=="全部" && rooms(l)!==u.room) return false;
-    if(u.st==="未处理" && r.st) return false;
-    if(u.st==="不含淘汰" && r.st==="drop") return false;
-    if(stMap[u.st] && r.st!==stMap[u.st]) return false;
-    return true; }); }
-
-function xqHead(name,n){ const m=XQ[name]||{};
-  let h='<div class="xqh"><h2>'+esc(name)+'<span>'+n+' 套</span></h2>';
-  const meta=[m.zone?m.zone+"片区":"", m.year?m.year+" 年建":"", m.st||""].filter(Boolean).join(" · ");
-  if(meta) h+='<div class="meta">'+esc(meta)+'</div>';
-  if(m.dx) h+='<div class="commute"><div>到静安公司（门到门）<b>'+m.dx[1]+' 分 骑车接驳</b>纯地铁步行 '+m.dx[0]+' 分</div><div>到漕河泾公司（门到门）<b>'+m.ll[1]+' 分 电动车</b>地铁步行 '+m.ll[0]+' 分</div></div>';
-  else if(m.note) h+='<div class="meta">'+esc(m.note)+'</div>';
-  h+='<div class="links"><a class="btn" href="'+amap(name)+'" target="_blank" rel="noopener">高德导航</a><a class="btn" href="'+beikeXq(name)+'" target="_blank" rel="noopener">贝壳该小区在租</a></div></div>';
-  return h; }
-
-function listHTML(){ const ls=visible(); if(!ls.length) return '<div class="empty">这个筛选下没有房源</div>';
-  const u=S.ui;
-  if(u.sort==="小区"){ const g={}; ls.forEach(l=>(g[l.xq]=g[l.xq]||[]).push(l));
-    const order=Object.keys(g).sort((a,b)=>{ const za=(XQ[a]||{}).zone||"zz", zb=(XQ[b]||{}).zone||"zz"; return za===zb? g[b].length-g[a].length : (za==="徐家汇"?-1:zb==="徐家汇"?1:za.localeCompare(zb)); });
-    return order.map(k=>'<section class="xq">'+xqHead(k,g[k].length)+g[k].sort((a,b)=>a.price-b.price).map(itemHTML).join("")+'</section>').join(""); }
-  const sorted=ls.slice().sort(u.sort==="价格低→高" ? (a,b)=>a.price-b.price : (a,b)=>(score(peek(b.id))??-1)-(score(peek(a.id))??-1));
-  return '<section class="xq">'+sorted.map(l=>itemHTML(l).replace('<div class="t">','<div class="t">'+esc(l.xq)+' · ')).join("")+'</section>'; }
-
-function rankHTML(){ const ls=all().map(l=>({l,r:peek(l.id),sc:score(peek(l.id))})).filter(x=>x.sc!=null && x.r.st!=="drop").sort((a,b)=>b.sc-a.sc);
-  if(!ls.length) return '<div class="empty">还没有打过分的房源。<br>在房源页点开一套，给它打星，这里就会出现排名。</div>';
-  return ls.map((x,i)=>{ const m=XQ[x.l.xq]||{}; const p=x.r.deal||x.l.price;
-    return '<div class="rank" data-goto="'+esc(x.l.id)+'"><div class="no">'+(i+1)+'</div><div style="flex:1;min-width:0"><div class="t" style="font-weight:600">'+esc(x.l.xq)+' '+esc(x.l.hx||"")+' '+esc(x.l.area)+'㎡</div><div class="meta">'+esc(p)+' 元 · '+esc(x.r.floor||x.l.floor||"")+(m.dx?' · 静安 '+m.dx[1]+' / 漕河泾 '+m.ll[1]+' 分':'')+'</div>'+(x.r.note?'<div class="meta">'+esc(x.r.note.slice(0,40))+'</div>':'')+'</div><div class="sc">'+x.sc.toFixed(1)+'</div></div>'; }).join(""); }
-
-function addHTML(){ const names=Object.keys(XQ);
-  return '<div class="box"><h3>添加现场临时看的房</h3><p>中介当场多带看的、贝壳上没有的，加在这里，一样能打分和排名。</p>'
-  +'<div class="grp fld"><span>小区</span><input type="text" id="c_xq" list="xqlist" placeholder="小区名"><datalist id="xqlist">'+names.map(n=>'<option value="'+esc(n)+'">').join("")+'</datalist></div>'
-  +'<div class="grp fld"><span>片区</span><select id="c_zone"><option>徐家汇</option><option>漕宝路</option><option>其他</option></select></div>'
-  +'<div class="grp two"><div class="fld"><span>户型</span><select id="c_hx"><option>1室1厅1卫</option><option>1室0厅1卫</option><option>2室1厅1卫</option><option>2室0厅1卫</option></select></div><div class="fld"><span>面积 ㎡</span><input type="number" inputmode="numeric" id="c_area"></div></div>'
-  +'<div class="grp two"><div class="fld"><span>月租</span><input type="number" inputmode="numeric" id="c_price"></div><div class="fld"><span>楼层</span><input type="text" id="c_floor" placeholder="如 3/6"></div></div>'
-  +'<div class="grp"><button class="btn pri" data-act="addc" style="width:100%;min-height:44px">加入清单</button></div></div>'; }
-
-function moreHTML(){ const rs=Object.values(S.rec); const seen=rs.filter(r=>r.st==="seen").length, want=rs.filter(r=>r.st==="want").length;
-  return '<div class="box"><h3>我的记录</h3><p>想看 '+want+' 套，已看 '+seen+' 套，自己添加 '+S.custom.length+' 套。记录只存在这台手机的这个浏览器里，换浏览器或清缓存会丢，重要的看完当天导出一次。</p>'
-  +'<div class="links"><button class="btn pri" data-act="copytxt">复制看房小结（文字）</button><button class="btn" data-act="export">导出备份</button><button class="btn" data-act="import">从备份恢复</button></div>'
-  +'<textarea id="io" style="margin-top:10px;display:none" placeholder="把备份文字粘贴到这里，再点一次“从备份恢复”"></textarea></div>'
-  +'<div class="box"><h3>现场别忘了看</h3><ul class="tips"><li>开水龙头看水压和热水，冲一次马桶</li><li>开关窗听外面的噪音，问清楼上楼下邻居</li><li>看墙角、窗边、卫生间顶有没有霉点和渗水</li><li>问电动车停哪、能不能充电</li><li>从小区门口走到地铁口，自己掐一下时间</li><li>问清押付方式、中介费、物业费和宽带谁出</li></ul></div>'
-  +'<div class="box"><h3>数据说明</h3><p>房源来自贝壳 '+DATA_DATE+' 的挂牌，只收了整租、月租 7,000 以内的。挂牌价不是成交价，房子可能已租出，去之前先在贝壳里约看。</p><p>通勤时间是百度地图门到门路线加 8 分钟进站等车的估算；“骑车接驳”指家到地铁骑电动车、出汶水路站骑共享单车。</p><p>“贝壳看照片和详情”打开的是贝壳手机网页，装了贝壳 App 的话页面上会有“打开 App”的按钮。</p></div>'
-  +'<div class="box"><button class="btn" data-act="reset" style="color:var(--bad)">清空全部记录</button></div>'; }
-
-function summaryText(){ const ls=all().map(l=>({l,r:peek(l.id)})).filter(x=>x.r.st==="seen"||score(x.r)!=null).sort((a,b)=>(score(b.r)??-1)-(score(a.r)??-1));
-  if(!ls.length) return "";
-  return "看房小结\n"+ls.map((x,i)=>{ const sc=score(x.r); const dims=DIMS.filter(d=>x.r.sc[d[0]]).map(d=>d[1].replace(/（.*/,"")+x.r.sc[d[0]]).join(" ");
-    return (i+1)+". "+x.l.xq+" "+(x.l.hx||"")+" "+x.l.area+"㎡ 挂"+x.l.price+(x.r.deal?" 谈到"+x.r.deal:"")+(x.r.floor?" 楼层"+x.r.floor:(x.l.floor?" "+x.l.floor:""))+(sc!=null?" 综合"+sc.toFixed(1):"")+(x.r.st==="drop"?"（淘汰）":"")
-      +(dims?"\n   "+dims:"")+(x.r.facts.length?"\n   有："+x.r.facts.join("、"):"")+(x.r.fee?"\n   费用："+x.r.fee:"")+(x.r.movein?"\n   入住："+x.r.movein:"")+(x.r.note?"\n   备注："+x.r.note:"")+(x.l.custom?"":"\n   "+beike(x.l.id)); }).join("\n"); }
-
+/* ---------- 同步 ---------- */
+const asc=s=>s.replace(/[\u0080-￿]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+function setSync(st){ syncState=st; const el=$("#sync"); el.className="sync"+(st==="ok"?" on":st==="err"?" err":""); el.lastElementChild.textContent={off:"未开启同步",ok:"已同步",busy:"同步中",err:"同步失败，稍后重试"}[st]; }
+function schedulePush(){ if(!S.room) return; clearTimeout(pushT); pushT=setTimeout(push,1200); }
+async function push(){ if(!S.room) return; setSync("busy");
+  try{ const r=await fetch(STORE+"update",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({key:S.room+S.me,value:asc(JSON.stringify(mine()))})}); const j=await r.json(); if(j.status!==1) throw 0; setSync("ok"); }
+  catch(e){ setSync("err"); } }
+async function fetchDoc(who){ const r=await fetch(STORE+S.room+who+"?t="+Date.now(),{cache:"no-store"}); const t=(await r.text()).trim(); if(!t) return null; const o=JSON.parse(t); return (o&&typeof o==="object"&&o.rec)?o:null; }
+async function pull(first){ if(!S.room||document.visibilityState!=="visible") return;
+  try{ const d=await fetchDoc(other()); if(d&&d.ts!==theirs().ts){ S.docs[other()]=Object.assign(blank(),d); persist(); onRemote(); }
+    if(first){ const m=await fetchDoc(S.me); if(m&&m.ts>mine().ts){ S.docs[S.me]=Object.assign(blank(),m,{name:mine().name||m.name}); persist(); onRemote(); } else if(mine().ts) schedulePush(); }
+    if(syncState!=="busy") setSync("ok"); }
+  catch(e){ setSync("err"); } }
+function onRemote(){ render(); if(openId){ const a=document.activeElement; const typing=a&&/INPUT|TEXTAREA/.test(a.tagName)&&$("#sheet").contains(a); if(!typing) renderSheet(); } }
+setInterval(()=>pull(false),5000);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") pull(false); });
+function newRoom(){ const a=new Uint8Array(14); crypto.getRandomValues(a); return "kf"+Array.from(a,x=>"abcdefghijkmnpqrstuvwxyz23456789"[x%32]).join(""); }
+function link(who){ return location.origin+location.pathname+"#r="+S.room+"&p="+who; }
 async function copy(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} ta.remove(); return ok; } }
+
+/* ---------- 列表 ---------- */
+function pills(id){ const s=both(id); let h="";
+  if(s.me!=null) h+='<span class="pill me"><i>'+esc(initial(mine().name))+'</i>'+fx(s.me)+'</span>';
+  if(s.ta!=null) h+='<span class="pill ta"><i>'+esc(initial(theirs().name))+'</i>'+fx(s.ta)+'</span>';
+  return h; }
+function cardHTML(l,withXq){ const r=peek(l.id), t=peek(l.id,other()); const st=r.st||"";
+  const tags=(l.tags||"").split(" ").filter(x=>/精装|押一付一|首次出租|近地铁/.test(x)).slice(0,3);
+  let h='<button class="card'+(st==="drop"?" drop":"")+'" data-open="'+esc(l.id)+'"><div class="r1"><div class="ttl">'+(withXq?esc(l.xq)+" · ":"")+esc(l.hx||"")+" · "+esc(l.area)+'㎡<small>'+esc([l.floor,l.orient,l.brand].filter(Boolean).join(" · "))+'</small></div>';
+  h+='<div class="price">'+esc(Number(r.deal||t.deal||l.price).toLocaleString())+'<small>'+((r.deal||t.deal)?"谈后 · 挂"+esc(l.price):"元/月")+'</small></div></div><div class="row2">';
+  if(st) h+='<span class="tag '+st+'">'+stName[st]+'</span>';
+  if(t.st&&t.st!==st) h+='<span class="tag">'+esc(theirs().name||"对方")+stName[t.st]+'</span>';
+  h+=pills(l.id)+tags.map(x=>'<span class="tag">'+esc(x)+'</span>').join("");
+  return h+'</div></button>'; }
+function filtersHTML(){ const u=S.ui; const g=(k,o)=>o.map(v=>'<button data-fk="'+k+'" data-v="'+v+'" class="'+(u[k]===v?"on":"")+'">'+v+'</button>').join("");
+  return g("zone",["全部","徐家汇","漕宝路"])+'<span class="gap"></span>'+g("room",["一室","两室"])+'<span class="gap"></span>'+g("st",["想看","已看","未处理","不含淘汰"])+'<span class="gap"></span>'+g("sort",["价格低→高","评分高→低"]); }
+function visible(){ const u=S.ui, m={"想看":"want","已看":"seen"};
+  return all().filter(l=>{ const r=peek(l.id);
+    if(u.zone!=="全部"&&zoneOf(l)!==u.zone) return false;
+    if(u.room!=="全部"&&rooms(l)!==u.room) return false;
+    if(u.st==="未处理"&&r.st) return false;
+    if(u.st==="不含淘汰"&&r.st==="drop") return false;
+    if(m[u.st]&&r.st!==m[u.st]) return false;
+    return true; }); }
+function xqHTML(name,n){ const m=XQ[name]||{};
+  let h='<section class="xq"><h2>'+esc(name)+'<em>'+n+' 套在租</em></h2>';
+  const meta=[m.year?m.year+" 年建":"",m.st||""].filter(Boolean).join(" · "); if(meta) h+='<div class="meta">'+esc(meta)+'</div>';
+  if(m.dx) h+='<div class="tiles"><div class="tile"><small>到静安公司</small><b>'+m.dx[1]+'<span>分</span></b><u>两头骑车 · 纯地铁 '+m.dx[0]+' 分</u></div><div class="tile"><small>到漕河泾公司</small><b>'+m.ll[1]+'<span>分</span></b><u>电动车 · 地铁 '+m.ll[0]+' 分</u></div></div>';
+  else if(m.note) h+='<div class="meta">'+esc(m.note)+'</div>';
+  return h+'<div class="acts"><a class="btn ghost" href="'+amap(name)+'" target="_blank" rel="noopener">高德导航</a><a class="btn" href="'+beikeXq(name)+'" target="_blank" rel="noopener">贝壳在租列表</a></div></section>'; }
+function listHTML(){ const ls=visible(), u=S.ui; if(!ls.length) return '<div class="empty">这个筛选下没有房源</div>';
+  if(u.sort==="小区"){ const g={}; ls.forEach(l=>(g[l.xq]=g[l.xq]||[]).push(l));
+    const ord=Object.keys(g).sort((a,b)=>{ const za=(XQ[a]||{}).zone||"zz", zb=(XQ[b]||{}).zone||"zz"; return za===zb?g[b].length-g[a].length:(za==="徐家汇"?-1:zb==="徐家汇"?1:za.localeCompare(zb)); });
+    return ord.map(k=>xqHTML(k,g[k].length)+g[k].sort((a,b)=>a.price-b.price).map(l=>cardHTML(l)).join("")).join(""); }
+  const sorted=ls.slice().sort(u.sort==="价格低→高"?(a,b)=>a.price-b.price:(a,b)=>(both(b.id).avg??-1)-(both(a.id).avg??-1));
+  return '<div class="sec">'+ls.length+' 套</div>'+sorted.map(l=>cardHTML(l,true)).join(""); }
+
+/* ---------- 排名 ---------- */
+function rankHTML(){ const ls=all().map(l=>({l,s:both(l.id),r:peek(l.id),t:peek(l.id,other())})).filter(x=>x.s.avg!=null&&x.r.st!=="drop"&&x.t.st!=="drop").sort((a,b)=>b.s.avg-a.s.avg);
+  if(!ls.length) return '<div class="empty">还没有打过分的房源。<br>在房源页点开一套打分，这里会按综合分排出名次。</div>';
+  return ls.map((x,i)=>{ const m=XQ[x.l.xq]||{}; const gap=(x.s.me!=null&&x.s.ta!=null&&Math.abs(x.s.me-x.s.ta)>=2);
+    return '<button class="rk" data-open="'+esc(x.l.id)+'"><div class="no">'+(i+1)+'</div><div class="mid"><b>'+esc(x.l.xq)+' · '+esc(x.l.hx||"")+' · '+esc(x.l.area)+'㎡</b><small>'+esc(x.r.deal||x.t.deal||x.l.price)+' 元'+(m.dx?' · 静安 '+m.dx[1]+' / 漕河泾 '+m.ll[1]+' 分':'')+'</small><div class="row2" style="margin-top:5px">'+pills(x.l.id)+(gap?'<span class="tag drop">两人分歧大</span>':'')+'</div></div><div class="sc">'+fx(x.s.avg)+'</div></button>'; }).join(""); }
+
+/* ---------- 添加 ---------- */
+function addHTML(){ return '<div class="box"><h3>添加现场临时看的房</h3><p>中介当场多带看的、贝壳上没有的，加在这里，两个人都能看到并打分。</p>'
+  +'<div class="fld" style="margin-top:12px"><span>小区</span><input type="text" id="c_xq" list="xqlist" placeholder="小区名"><datalist id="xqlist">'+Object.keys(XQ).map(n=>'<option value="'+esc(n)+'">').join("")+'</datalist></div>'
+  +'<div class="two" style="margin-top:10px"><div class="fld"><span>片区</span><select id="c_zone"><option>徐家汇</option><option>漕宝路</option><option>其他</option></select></div><div class="fld"><span>户型</span><select id="c_hx"><option>1室1厅1卫</option><option>1室0厅1卫</option><option>2室1厅1卫</option><option>2室0厅1卫</option></select></div></div>'
+  +'<div class="two" style="margin-top:10px"><div class="fld"><span>面积 ㎡</span><input type="number" inputmode="numeric" id="c_area"></div><div class="fld"><span>月租</span><input type="number" inputmode="numeric" id="c_price"></div></div>'
+  +'<div class="fld" style="margin-top:10px"><span>楼层</span><input type="text" id="c_floor" placeholder="如 3/6"></div>'
+  +'<button class="btn pri block" data-act="addc" style="margin-top:14px">加入清单</button></div>'; }
+
+/* ---------- 我们 ---------- */
+function meHTML(){ const me=mine(), ta=theirs(); const cnt=d=>Object.values(d.rec||{}).filter(r=>r.st==="seen").length;
+  let h='<div class="box"><div class="who"><div class="ava">'+esc(initial(me.name))+'</div><div style="flex:1"><b style="font-size:16px">'+esc(me.name||"还没填名字")+'</b><p>已看 '+cnt(me)+' 套 · 蓝色代表你</p></div><button class="btn" data-act="rename">改名</button></div>';
+  if(S.room){ h+='<div class="who" style="margin-top:14px"><div class="ava ta">'+esc(initial(ta.name))+'</div><div style="flex:1"><b style="font-size:16px">'+esc(ta.name||"等对方打开邀请链接")+'</b><p>'+(ta.ts?'已看 '+cnt(ta)+' 套 · 橙色代表对方':'对方加入后，分数会自动出现在这里')+'</p></div></div>';
+    h+='<div class="acts"><button class="btn pri" data-act="invite">复制邀请链接</button><button class="btn" data-act="mylink">复制我自己的链接</button></div><p style="margin-top:10px">邀请链接发给同住人，对方打开后填个名字就连上了，之后两边的打分每隔几秒自动互相更新。“我自己的链接”用于你换手机或换浏览器时接着用。</p>'; }
+  else h+='<button class="btn pri block" data-act="startsync" style="margin-top:14px">开启两人同步</button><p style="margin-top:10px">开启后会生成一条邀请链接，发给同住人。两个人各用各的手机打分，分数自动同步、并排显示。</p>';
+  h+='</div>';
+  h+='<div class="box"><h3>导出</h3><p>把已看的房整理成一段文字，方便发微信或存备忘录。</p><div class="acts"><button class="btn ghost" data-act="copytxt">复制看房小结</button><button class="btn" data-act="export">复制完整备份</button><button class="btn" data-act="import">从备份恢复</button></div><textarea id="io" style="margin-top:10px;display:none" placeholder="把备份文字粘贴到这里，再点一次“从备份恢复”"></textarea></div>';
+  h+='<div class="box"><h3>现场别忘了看</h3><ul class="tips"><li>开水龙头看水压和热水，冲一次马桶</li><li>开关窗听外面的噪音，问清楼上楼下邻居</li><li>看墙角、窗边、卫生间顶有没有霉点和渗水</li><li>问电动车停哪、能不能充电</li><li>从小区门口走到地铁口，自己掐一下时间</li><li>问清押付方式、中介费、物业费和宽带谁出</li></ul></div>';
+  h+='<div class="box"><h3>说明</h3><p>房源来自贝壳 '+DATA_DATE+' 的挂牌，只收了整租、月租 7,000 以内的。挂牌价不是成交价，房子可能已租出，去之前先在贝壳里约看。</p><p>通勤时间是百度地图门到门路线加 8 分钟进站等车的估算。“两头骑车”指家到地铁骑电动车、出站骑共享单车。</p><p>记录先存在这台手机里。开启同步后，两人的记录还会存到一个第三方存储服务上，只有拿到你们链接的人能读到；那个服务不保证长期保存，重要内容请定期复制完整备份。</p></div>';
+  return h+'<div class="box"><button class="btn danger" data-act="reset">清空我的记录</button></div>'; }
+function summaryText(){ const ls=all().map(l=>({l,r:peek(l.id),t:peek(l.id,other()),s:both(l.id)})).filter(x=>x.r.st==="seen"||x.t.st==="seen"||x.s.avg!=null).sort((a,b)=>(b.s.avg??-1)-(a.s.avg??-1));
+  if(!ls.length) return ""; const mn=mine().name||"我", tn=theirs().name||"对方";
+  const one=(n,r)=>{ const sc=score(r); const dims=DIMS.filter(d=>r.sc[d[0]]).map(d=>d[1]+r.sc[d[0]]).join(" "); if(sc==null&&!r.note&&!r.facts.length) return ""; return "\n   "+n+(sc!=null?" "+fx(sc)+"分":"")+(dims?"："+dims:"")+(r.facts.length?"\n   "+n+"核实有："+r.facts.join("、"):"")+(r.note?"\n   "+n+"备注："+r.note:""); };
+  return "看房小结\n"+ls.map((x,i)=>{ const r=x.r,t=x.t; return (i+1)+". "+x.l.xq+" "+(x.l.hx||"")+" "+x.l.area+"㎡ 挂"+x.l.price+((r.deal||t.deal)?" 谈到"+(r.deal||t.deal):"")+" "+(r.floor||t.floor||x.l.floor||"")+(x.s.avg!=null?" 综合"+fx(x.s.avg):"")+((r.st==="drop"||t.st==="drop")?"（淘汰）":"")
+    +one(mn,r)+one(tn,t)+((r.fee||t.fee)?"\n   费用："+(r.fee||t.fee):"")+((r.movein||t.movein)?"\n   入住："+(r.movein||t.movein):"")+(x.l.custom?"":"\n   "+beike(x.l.id)); }).join("\n"); }
+
+/* ---------- 详情面板 ---------- */
+function renderSheet(){ const l=all().find(x=>x.id===openId); if(!l){ closeSheet(); return; }
+  const r=peek(l.id), t=peek(l.id,other()), s=both(l.id), tn=theirs().name||"对方", hasTa=!!theirs().ts; const body=$("#sheet .sh-body"); const keep=body?body.scrollTop:0;
+  let h='<div class="sh-head"><div class="grab"></div><div class="r1"><h3>'+esc(l.xq)+' · '+esc(l.hx||"")+'<small>'+esc([l.area+"㎡",l.floor,l.orient,"挂牌 "+l.price+" 元"].filter(Boolean).join(" · "))+'</small></h3><button class="x" data-act="close" aria-label="关闭">×</button></div>';
+  h+='<div class="acts">'+(l.custom?'':'<a class="btn pri" href="'+beike(l.id)+'" target="_blank" rel="noopener">贝壳看照片</a>')+'<a class="btn ghost" href="'+amap(l.xq)+'" target="_blank" rel="noopener">高德导航</a>'+(l.custom&&(mine().custom||[]).some(c=>c.id===l.id)?'<button class="btn danger" data-act="delc">删除</button>':'')+'</div></div><div class="sh-body">';
+  h+='<div class="blk"><h4>我的状态'+(t.st?'<span>'+esc(tn)+'：'+stName[t.st]+'</span>':'')+'</h4><div class="seg3">'+["want","seen","drop"].map(v=>'<button data-act="st" data-v="'+v+'" class="'+(r.st===v?"on":"")+'">'+stName[v]+'</button>').join("")+'</div></div>';
+  h+='<div class="blk"><h4>打分<span>点格子打 1 到 5 分，再点一次清零</span></h4>';
+  DIMS.forEach(d=>{ const v=r.sc[d[0]]||0, tv=t.sc[d[0]]||0;
+    h+='<div class="dim"><div class="lab"><span>'+d[1]+'</span><span><b>'+(v||"")+'</b>'+(tv?'<b class="ta">'+tv+'</b>':'')+'</span></div><div class="bar" data-dim="'+d[0]+'">'+[1,2,3,4,5].map(n=>'<button data-act="star" data-n="'+n+'" class="'+(n<=v?"on":"")+'">'+n+'</button>').join("")+'</div>'+(tv?'<div class="tabar">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=tv?"on":"")+'"></i>').join("")+'</div>':'')+'</div>'; });
+  h+='<div class="total"><div><small>'+esc(mine().name||"我")+'</small><b>'+(fx(s.me)||"未评")+'</b></div>'+(hasTa?'<div class="ta"><small>'+esc(tn)+'</small><b>'+(fx(s.ta)||"未评")+'</b></div><div class="avg"><small>两人平均</small><b>'+(fx(s.avg)||"未评")+'</b></div>':'')+'</div></div>';
+  h+='<div class="blk"><h4>现场核实<span>'+(hasTa?'橙点是'+esc(tn)+'点亮的':'有就点亮')+'</span></h4><div class="chips">'+FACTS.map(f=>'<button data-act="fact" data-v="'+f+'" class="'+(r.facts.includes(f)?"on":"")+(t.facts.includes(f)?" tahas":"")+'">'+f+'</button>').join("")+'</div></div>';
+  const ph=(k,d)=>esc(t[k]?tn+"填的："+t[k]:d);
+  h+='<div class="blk"><h4>谈下来的条件</h4><div class="two"><div class="fld"><span>实际楼层 / 总层</span><input type="text" id="f_floor" data-f="floor" placeholder="'+ph("floor","如 4/6")+'" value="'+esc(r.floor||"")+'"></div><div class="fld"><span>谈下来的月租</span><input type="number" inputmode="numeric" id="f_deal" data-f="deal" placeholder="'+ph("deal",l.price)+'" value="'+esc(r.deal||"")+'"></div></div><div class="two" style="margin-top:10px"><div class="fld"><span>中介费 / 押付</span><input type="text" id="f_fee" data-f="fee" placeholder="'+ph("fee","如 半月 押一付三")+'" value="'+esc(r.fee||"")+'"></div><div class="fld"><span>最早入住</span><input type="text" id="f_movein" data-f="movein" placeholder="'+ph("movein","如 1月5日")+'" value="'+esc(r.movein||"")+'"></div></div></div>';
+  h+='<div class="blk"><h4>备注'+(r.at?'<span>我看房：'+esc(r.at)+'</span>':'')+'</h4><textarea id="f_note" data-f="note" placeholder="房东、缺点、要追问的事">'+esc(r.note||"")+'</textarea>'+(t.note?'<div class="tanote" style="margin-top:10px"><b>'+esc(tn)+(t.at?' · '+esc(t.at):'')+'</b>'+esc(t.note)+'</div>':'')+'</div>';
+  if(l.tags) h+='<div class="blk"><h4>贝壳标签</h4><div class="row2">'+l.tags.split(" ").filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join("")+'</div></div>';
+  $("#sheet").innerHTML=h+'</div>'; $("#sheet .sh-body").scrollTop=keep; }
+function openSheet(id){ openId=id; renderSheet(); $("#sheet").classList.add("show"); $("#mask").classList.add("show"); document.body.style.overflow="hidden"; history.pushState({sheet:1},""); }
+function closeSheet(fromPop){ if(!openId) return; openId=null; $("#sheet").classList.remove("show"); $("#mask").classList.remove("show"); document.body.style.overflow=""; if(!fromPop&&history.state&&history.state.sheet) history.back(); render(); }
+window.addEventListener("popstate",()=>closeSheet(true));
+
+/* ---------- 首次进入 ---------- */
+function hello(joining){ const el=$("#hello");
+  el.innerHTML='<div class="box"><h2>'+(joining?"加入看房清单":"先填个名字")+'</h2><p>'+(joining?"你收到了同住人的邀请。填个名字，之后你们俩的打分会并排显示。":"名字用来区分两个人的打分，之后可以改。")+'</p><div class="fld" style="margin-top:14px"><span>你的名字或昵称</span><input type="text" id="h_name" maxlength="8" placeholder="如 小白"></div><button class="btn pri block" data-act="hello" style="margin-top:14px">开始</button></div>';
+  el.classList.add("show"); }
+function boot(){ const m=location.hash.match(/r=(kf[a-z0-9]{10,})&p=([ab])/);
+  if(m&&(S.room!==m[1]||S.me!==m[2])){ const had=mine(); const hadData=had.ts||Object.keys(had.rec).length;
+    if(S.room!==m[1]){ S.docs={a:blank(),b:blank()}; if(hadData) S.docs[m[2]]=had; }
+    S.room=m[1]; S.me=m[2]; persist(); }
+  if(m) history.replaceState(null,"",location.pathname);
+  if(!mine().name) hello(!!S.room&&S.me==="b");
+  render(); if(S.room){ setSync("busy"); pull(true); } }
 
 function render(){ const u=S.ui;
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===u.tab));
-  $("#ttl").textContent={list:"看房清单",rank:"我的排名",add:"添加房源",more:"记录与说明"}[u.tab];
-  $("#filters").innerHTML = u.tab==="list" ? filtersHTML() : "";
-  const rs=Object.values(S.rec); $("#stat").textContent = u.tab==="list" ? visible().length+" 套 · 已看 "+rs.filter(r=>r.st==="seen").length : "";
-  $("#app").innerHTML = u.tab==="list"?listHTML(): u.tab==="rank"?rankHTML(): u.tab==="add"?addHTML(): moreHTML(); }
+  $("#ttl").textContent={list:"看房清单",rank:"综合排名",add:"添加房源",me:"我们"}[u.tab];
+  $("#filters").style.display=u.tab==="list"?"":"none"; if(u.tab==="list") $("#filters").innerHTML=filtersHTML();
+  $("#app").innerHTML=u.tab==="list"?listHTML():u.tab==="rank"?rankHTML():u.tab==="add"?addHTML():meHTML(); }
 
-function refreshItem(id){ const el=document.querySelector('.item[data-id="'+CSS.escape(id)+'"]'); const l=all().find(x=>x.id===id); if(!el||!l){ render(); return; }
-  let h=itemHTML(l); if(S.ui.sort!=="小区") h=h.replace('<div class="t">','<div class="t">'+esc(l.xq)+' · ');
-  const tmp=document.createElement("div"); tmp.innerHTML=h; el.replaceWith(tmp.firstChild); }
-
-document.addEventListener("click", async e=>{
-  const nb=e.target.closest("nav button"); if(nb){ S.ui.tab=nb.dataset.tab; S.ui.open=null; save(); render(); window.scrollTo(0,0); return; }
-  const fb=e.target.closest("[data-fk]"); if(fb){ S.ui[fb.dataset.fk]=fb.dataset.v; S.ui.open=null; save(); render(); return; }
-  const go=e.target.closest("[data-goto]"); if(go){ Object.assign(S.ui,{tab:"list",zone:"全部",room:"全部",st:"全部",sort:"小区",open:go.dataset.goto}); save(); render(); const el=document.querySelector('.item[data-id="'+CSS.escape(go.dataset.goto)+'"]'); if(el) el.scrollIntoView({block:"start"}); window.scrollBy(0,-170); return; }
-  const a=e.target.closest("[data-act]"); if(!a) return; const act=a.dataset.act; const it=a.closest(".item"); const id=it&&it.dataset.id;
-  if(act==="toggle"){ const prev=S.ui.open; S.ui.open = prev===id?null:id; if(prev&&prev!==id) refreshItem(prev); refreshItem(id); return; }
-  if(act==="st"){ const r=rec(id); r.st = r.st===a.dataset.v?"":a.dataset.v; if(r.st==="seen"&&!r.at){ const d=new Date(); r.at=(d.getMonth()+1)+"月"+d.getDate()+"日 "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); } save(); refreshItem(id); return; }
-  if(act==="star"){ const r=rec(id); const dim=a.parentElement.dataset.dim, n=+a.dataset.n; if(r.sc[dim]===n) delete r.sc[dim]; else r.sc[dim]=n; if(!r.st){ r.st="seen"; const d=new Date(); r.at=(d.getMonth()+1)+"月"+d.getDate()+"日 "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); } save(); refreshItem(id); return; }
-  if(act==="fact"){ const r=rec(id); const v=a.dataset.v; r.facts = r.facts.includes(v)? r.facts.filter(x=>x!==v) : r.facts.concat(v); save(); a.classList.toggle("on"); return; }
-  if(act==="delc"){ if(confirm("删除这套自己添加的房源和它的记录？")){ S.custom=S.custom.filter(x=>x.id!==id); delete S.rec[id]; S.ui.open=null; save(); render(); } return; }
+document.addEventListener("click",async e=>{
+  const nb=e.target.closest("nav button"); if(nb){ S.ui.tab=nb.dataset.tab; persist(); render(); window.scrollTo(0,0); return; }
+  const fb=e.target.closest("[data-fk]"); if(fb){ const k=fb.dataset.fk, v=fb.dataset.v, def=k==="sort"?"小区":"全部"; S.ui[k]=(S.ui[k]===v&&v!=="全部")?def:v; persist(); render(); return; }
+  if(e.target.id==="mask"){ closeSheet(); return; }
+  const op=e.target.closest("[data-open]"); if(op){ openSheet(op.dataset.open); return; }
+  const a=e.target.closest("[data-act]"); if(!a) return; const act=a.dataset.act, id=openId;
+  if(act==="close"){ closeSheet(); return; }
+  if(act==="st"){ const r=rec(id); r.st=r.st===a.dataset.v?"":a.dataset.v; if(r.st==="seen"&&!r.at) r.at=now(); touch(); renderSheet(); return; }
+  if(act==="star"){ const r=rec(id), dim=a.parentElement.dataset.dim, n=+a.dataset.n; if(r.sc[dim]===n) delete r.sc[dim]; else r.sc[dim]=n; if(!r.st){ r.st="seen"; r.at=now(); } touch(); renderSheet(); return; }
+  if(act==="fact"){ const r=rec(id), v=a.dataset.v; r.facts=r.facts.includes(v)?r.facts.filter(x=>x!==v):r.facts.concat(v); touch(); a.classList.toggle("on"); return; }
+  if(act==="delc"){ if(confirm("删除这套自己添加的房源？")){ const d=mine(); d.custom=d.custom.filter(x=>x.id!==id); delete d.rec[id]; touch(); closeSheet(); } return; }
   if(act==="addc"){ const xq=$("#c_xq").value.trim(), price=+$("#c_price").value; if(!xq||!price){ toast("小区和月租要填"); return; }
-    const l={id:"C"+Date.now(),custom:true,xq,zone:$("#c_zone").value,hx:$("#c_hx").value,area:$("#c_area").value||"?",price,floor:$("#c_floor").value.trim(),orient:"",tags:"",brand:"自己添加"};
-    S.custom.push(l); Object.assign(S.ui,{tab:"list",zone:"全部",room:"全部",st:"全部",sort:"小区",open:l.id}); save(); render(); const el=document.querySelector('.item[data-id="'+l.id+'"]'); if(el) el.scrollIntoView({block:"center"}); toast("已加入"); return; }
+    const l={id:"C"+S.me+Date.now(),custom:true,xq,zone:$("#c_zone").value,hx:$("#c_hx").value,area:$("#c_area").value||"?",price,floor:$("#c_floor").value.trim(),orient:"",tags:"",brand:(mine().name||"我")+"添加"};
+    mine().custom.push(l); touch(); Object.assign(S.ui,{tab:"list",zone:"全部",room:"全部",st:"全部",sort:"小区"}); persist(); render(); openSheet(l.id); toast("已加入"); return; }
+  if(act==="hello"){ const n=$("#h_name").value.trim(); if(!n){ toast("填个名字"); return; } mine().name=n; touch(); $("#hello").classList.remove("show"); render(); return; }
+  if(act==="rename"){ const n=prompt("你的名字或昵称",mine().name||""); if(n&&n.trim()){ mine().name=n.trim().slice(0,8); touch(); render(); } return; }
+  if(act==="startsync"){ S.room=newRoom(); persist(); mine().ts=Date.now(); await push(); render(); if(syncState==="ok") toast(await copy(link(other()))?"同步已开启，邀请链接已复制":"同步已开启"); else toast("没连上存储服务，稍后会自动重试"); return; }
+  if(act==="invite"){ toast(await copy(link(other()))?"邀请链接已复制，发给同住人":"复制失败"); return; }
+  if(act==="mylink"){ toast(await copy(link(S.me))?"已复制，在新手机上打开即可":"复制失败"); return; }
   if(act==="copytxt"){ const t=summaryText(); if(!t){ toast("还没有已看或打过分的房源"); return; } toast(await copy(t)?"已复制，可以粘贴到微信":"复制失败"); return; }
-  if(act==="export"){ const t=JSON.stringify({rec:S.rec,custom:S.custom}); const io=$("#io"); io.style.display="block"; io.value=t; toast(await copy(t)?"备份已复制，粘贴到备忘录保存":"请手动全选复制下面的文字"); return; }
+  if(act==="export"){ const t=JSON.stringify({rec:mine().rec,custom:mine().custom}); const io=$("#io"); io.style.display="block"; io.value=t; toast(await copy(t)?"备份已复制，粘贴到备忘录保存":"请手动全选复制下面的文字"); return; }
   if(act==="import"){ const io=$("#io"); if(io.style.display==="none"||!io.value.trim()){ io.style.display="block"; io.value=""; io.focus(); toast("把备份文字粘贴进来，再点一次"); return; }
-    try{ const o=JSON.parse(io.value); if(!o.rec) throw 0; if(confirm("用备份覆盖当前记录？")){ S.rec=o.rec; S.custom=o.custom||[]; save(); render(); toast("已恢复"); } }catch(_){ toast("备份文字格式不对"); } return; }
-  if(act==="reset"){ if(confirm("清空全部看房记录？这一步不能撤销。")){ S.rec={}; S.custom=[]; save(); render(); toast("已清空"); } return; }
+    try{ const o=JSON.parse(io.value); if(!o.rec) throw 0; if(confirm("用备份覆盖我当前的记录？")){ mine().rec=o.rec; mine().custom=o.custom||[]; touch(); render(); toast("已恢复"); } }catch(_){ toast("备份文字格式不对"); } return; }
+  if(act==="reset"){ if(confirm("清空我的全部看房记录？对方的记录不受影响。这一步不能撤销。")){ mine().rec={}; mine().custom=[]; touch(); render(); toast("已清空"); } return; }
 });
-document.addEventListener("input", e=>{ const f=e.target.dataset&&e.target.dataset.f; if(!f) return; const it=e.target.closest(".item"); if(!it) return; const r=rec(it.dataset.id); r[f]=e.target.value; save(); });
-document.addEventListener("input", e=>{ if(!(e.target.dataset&&e.target.dataset.f==="deal")) return; const it=e.target.closest(".item"); const l=it&&all().find(x=>x.id===it.dataset.id); if(!l) return; const v=e.target.value; $(".price",it).innerHTML = v ? esc(v)+'<small>谈后 / 挂'+esc(l.price)+'</small>' : esc(l.price)+'<small>元/月</small>'; });
-render();
+document.addEventListener("input",e=>{ const f=e.target.dataset&&e.target.dataset.f; if(!f||!openId) return; rec(openId)[f]=e.target.value; touch(); });
+boot();
 </script>
 </body>
 </html>
