@@ -400,10 +400,12 @@
   "floor": "高楼层 7层",
   "tags": "官方核验 新上 近地铁",
   "brand": "链家",
-  "price": 6000,
+  "price": 5600,
   "img": "https://ke-image.ljcdn.com/110000-inspection/93ef6cf3-fd19-46c6-ba96-a2c8ea95f093.jpg!m_fill,w_250,h_182,l_fbk,o_auto",
   "first": "2026-12-10",
-  "last": "2026-12-10"
+  "last": "2026-12-10",
+  "prev": 6000,
+  "pchg": "2026-12-10"
  },
  "SH2177400411051261952": {
   "id": "SH2177400411051261952",
